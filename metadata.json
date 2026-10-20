@@ -1,0 +1,6 @@
+{
+  "name": "Nocturne - Hẹn Giờ Phát Nhạc & Báo Thức",
+  "description": "Ứng dụng hẹn giờ phát nhạc đến mốc thời gian cố định (2 AM, 3 AM, 5 PM...) và tự tắt sau thời gian chọn trước. Hỗ trợ tệp âm thanh từ thiết bị, đa hẹn giờ, chạy đa nền tảng iOS & Android.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
