@@ -2,6 +2,17 @@ name: Build iOS IPA (Unsigned for Sideloadly / AltStore)
 
 on:
   workflow_dispatch:
+    inputs:
+      runner:
+        description: 'Chọn máy ảo macOS (đổi sang máy khác nếu GitHub bị quá tải)'
+        required: false
+        default: 'macos-15'
+        type: choice
+        options:
+          - macos-15
+          - macos-14
+          - macos-15-intel
+          - macos-latest
   push:
     branches:
       - main
@@ -10,7 +21,8 @@ on:
 jobs:
   build-ios-ipa:
     name: Build Pinla Alarm iOS (.ipa)
-    runs-on: macos-latest
+    runs-on: ${{ inputs.runner || 'macos-15' }}
+    timeout-minutes: 30
 
     steps:
       - name: Checkout repository
