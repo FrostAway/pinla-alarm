@@ -1,0 +1,111 @@
+name: Build iOS IPA (Unsigned for Sideloadly / AltStore)
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+      - master
+
+jobs:
+  build-ios-ipa:
+    name: Build Pinla Alarm iOS (.ipa)
+    runs-on: macos-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Install dependencies
+        run: npm install
+
+      - name: Build web assets
+        run: npm run build
+
+      - name: Add and sync Capacitor iOS project
+        run: |
+          if [ ! -d "ios" ]; then
+            npx cap add ios
+          fi
+          npx cap sync ios
+
+      - name: Configure iOS Background Audio, Display Name & App Icon
+        run: |
+          PLIST="ios/App/App/Info.plist"
+
+          # Set display name
+          /usr/libexec/PlistBuddy -c "Set :CFBundleDisplayName Pinla Alarm" "$PLIST" 2>/dev/null || \
+            /usr/libexec/PlistBuddy -c "Add :CFBundleDisplayName string Pinla Alarm" "$PLIST"
+
+          # Enable background audio playback when screen is locked
+          /usr/libexec/PlistBuddy -c "Delete :UIBackgroundModes" "$PLIST" 2>/dev/null || true
+          /usr/libexec/PlistBuddy -c "Add :UIBackgroundModes array" "$PLIST"
+          /usr/libexec/PlistBuddy -c "Add :UIBackgroundModes:0 string audio" "$PLIST"
+
+          # Configure AVAudioSession (.playback) in AppDelegate.swift
+          node scripts/configure-ios.mjs
+
+          # Apply Pinla Alarm app icon (1024x1024)
+          ICON_SRC="public/pwa-512x512.png"
+          ICON_DEST="ios/App/App/Assets.xcassets/AppIcon.appiconset/AppIcon-512@2x.png"
+          if [ -f "$ICON_SRC" ] && [ -d "$(dirname "$ICON_DEST")" ]; then
+            sips -z 1024 1024 "$ICON_SRC" --out "$ICON_DEST"
+          fi
+
+      - name: Build unsigned iOS Release app
+        working-directory: ios/App
+        run: |
+          if [ -f "Podfile" ]; then
+            pod install
+            xcodebuild \
+              -workspace App.xcworkspace \
+              -scheme App \
+              -configuration Release \
+              -sdk iphoneos \
+              -destination 'generic/platform=iOS' \
+              -derivedDataPath build \
+              CODE_SIGNING_ALLOWED=NO \
+              CODE_SIGNING_REQUIRED=NO \
+              CODE_SIGN_IDENTITY="" \
+              DEVELOPMENT_TEAM="" \
+              build
+          else
+            xcodebuild \
+              -project App.xcodeproj \
+              -scheme App \
+              -configuration Release \
+              -sdk iphoneos \
+              -destination 'generic/platform=iOS' \
+              -derivedDataPath build \
+              CODE_SIGNING_ALLOWED=NO \
+              CODE_SIGNING_REQUIRED=NO \
+              CODE_SIGN_IDENTITY="" \
+              DEVELOPMENT_TEAM="" \
+              build
+          fi
+
+      - name: Package unsigned .ipa
+        working-directory: ios/App
+        run: |
+          APP_PATH="build/Build/Products/Release-iphoneos/App.app"
+          if [ ! -d "$APP_PATH" ]; then
+            echo "Error: Built App.app not found at $APP_PATH"
+            exit 1
+          fi
+          rm -rf Payload PinlaAlarm-unsigned.ipa
+          mkdir -p Payload
+          cp -R "$APP_PATH" Payload/App.app
+          zip -r -y PinlaAlarm-unsigned.ipa Payload
+          ls -lh PinlaAlarm-unsigned.ipa
+
+      - name: Upload PinlaAlarm-unsigned.ipa artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: PinlaAlarm-iOS-IPA
+          path: ios/App/PinlaAlarm-unsigned.ipa
+          retention-days: 30
