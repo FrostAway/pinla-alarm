@@ -148,19 +148,19 @@ export const ActiveTimerDisplay: React.FC<Props> = ({
           <p className="text-[11px] text-amber-300/90 leading-relaxed">
             {t.waitingAlertDesc}
           </p>
-          <div className="flex gap-2 mt-1">
+          <div className="flex flex-col sm:flex-row gap-2 mt-1">
             <button
               type="button"
               onClick={onConfirmHeadphonesPlugged}
-              className="flex-1 py-2 px-3 rounded-xl bg-cyan-600 hover:bg-cyan-500 text-white font-bold text-xs transition shadow-md flex items-center justify-center gap-1.5"
+              className="flex-1 py-2.5 px-3 rounded-xl bg-cyan-600 hover:bg-cyan-500 text-white font-bold text-xs transition shadow-md flex items-center justify-center gap-1.5"
             >
-              <Headphones className="w-3.5 h-3.5" />
-              <span>{t.pluggedInPlayNow}</span>
+              <Headphones className="w-3.5 h-3.5 shrink-0" />
+              <span className="truncate">{t.pluggedInPlayNow}</span>
             </button>
             <button
               type="button"
               onClick={onPlayThroughSpeakerAnyway}
-              className="py-2 px-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-semibold transition"
+              className="py-2.5 px-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold transition whitespace-nowrap"
             >
               {t.playThroughSpeakerAnyway}
             </button>
@@ -170,7 +170,7 @@ export const ActiveTimerDisplay: React.FC<Props> = ({
 
       {/* Center Countdown Ring */}
       <div className="flex flex-col items-center justify-center my-3 relative z-10">
-        <div className="relative w-56 h-56 sm:w-64 sm:h-64 flex items-center justify-center">
+        <div className="relative w-48 h-48 sm:w-60 sm:h-60 max-w-full flex items-center justify-center">
           <svg className="w-full h-full -rotate-90 transform" viewBox="0 0 240 240">
             {/* Background ring */}
             <circle
@@ -209,10 +209,10 @@ export const ActiveTimerDisplay: React.FC<Props> = ({
             <span className="text-[11px] font-semibold uppercase tracking-wider text-slate-400 mb-0.5">
               {t.autoStopIn}
             </span>
-            <div className="text-4xl sm:text-5xl font-black tracking-tight tabular-nums font-mono drop-shadow-md">
+            <div className="text-3xl sm:text-5xl font-black tracking-tight tabular-nums font-mono drop-shadow-md">
               {formattedTime}
             </div>
-            <span className="text-xs font-medium text-indigo-300 max-w-[170px] truncate mt-1">
+            <span className="text-xs font-medium text-indigo-500 dark:text-indigo-300 max-w-[145px] sm:max-w-[175px] truncate mt-1">
               {title}
             </span>
 
@@ -239,21 +239,21 @@ export const ActiveTimerDisplay: React.FC<Props> = ({
           <button
             type="button"
             onClick={onOpenSoundPicker}
-            className={`mt-2 flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-medium border transition ${
+            className={`mt-2 max-w-full flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-medium border transition ${
               isDarkMode
                 ? 'bg-slate-800/80 border-slate-700 text-slate-200 hover:border-indigo-400'
                 : 'bg-white border-slate-200 text-slate-700 hover:border-indigo-400 shadow-sm'
             }`}
           >
-            <Music className="w-3.5 h-3.5 text-indigo-400 animate-spin" style={{ animationDuration: '8s' }} />
-            <span className="font-semibold truncate max-w-[180px]">{trackName}</span>
-            <span className="text-[10px] text-indigo-400 underline ml-0.5">{t.changeTrack}</span>
+            <Music className="w-3.5 h-3.5 text-indigo-400 animate-spin shrink-0" style={{ animationDuration: '8s' }} />
+            <span className="font-semibold truncate max-w-[140px] sm:max-w-[180px]">{trackName}</span>
+            <span className="text-[10px] text-indigo-500 dark:text-indigo-400 underline ml-0.5 whitespace-nowrap shrink-0">{t.changeTrack}</span>
           </button>
         )}
       </div>
 
       {/* Extension buttons (+5m, +15m, +30m) */}
-      <div className="flex items-center justify-center gap-2 my-3 relative z-10">
+      <div className="flex flex-wrap items-center justify-center gap-2 my-3 relative z-10">
         <button
           type="button"
           onClick={() => onAddMinutes(5)}

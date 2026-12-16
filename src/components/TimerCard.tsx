@@ -94,8 +94,8 @@ export const TimerCard: React.FC<Props> = ({
           </div>
 
           {/* Big Time Display */}
-          <div className="flex items-baseline gap-2">
-            <span className="text-2xl sm:text-3xl font-black font-mono tracking-tight text-slate-900 dark:text-white">
+          <div className="flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
+            <span className="text-xl sm:text-3xl font-black font-mono tabular-nums tracking-tight text-slate-900 dark:text-white">
               {time12h}
             </span>
             <span className="text-xs font-mono font-medium text-slate-500">
@@ -109,23 +109,35 @@ export const TimerCard: React.FC<Props> = ({
           </h3>
 
           {/* Music Track & Play duration */}
-          <div className="mt-2.5 flex items-center gap-2.5 text-xs text-slate-400 flex-wrap">
-            <div className="flex items-center gap-1 px-2.5 py-1 rounded-xl bg-slate-800/50 border border-slate-700/50">
-              <Music className="w-3.5 h-3.5 text-indigo-400 shrink-0" />
-              <span className="truncate max-w-[130px] font-medium text-slate-300">
+          <div className="mt-2.5 flex items-center gap-2 text-xs text-slate-500 dark:text-slate-400 flex-wrap">
+            <div
+              className={`flex items-center gap-1 px-2.5 py-1 rounded-xl border max-w-full ${
+                isDarkMode
+                  ? 'bg-slate-800/50 border-slate-700/50'
+                  : 'bg-slate-100 border-slate-200'
+              }`}
+            >
+              <Music className="w-3.5 h-3.5 text-indigo-500 dark:text-indigo-400 shrink-0" />
+              <span className="truncate max-w-[130px] font-medium text-slate-700 dark:text-slate-300">
                 {soundName}
               </span>
             </div>
 
-            <div className="flex items-center gap-1 px-2.5 py-1 rounded-xl bg-slate-800/50 border border-slate-700/50">
-              <Clock className="w-3.5 h-3.5 text-sky-400 shrink-0" />
-              <span className="font-semibold text-slate-200">
+            <div
+              className={`flex items-center gap-1 px-2.5 py-1 rounded-xl border max-w-full ${
+                isDarkMode
+                  ? 'bg-slate-800/50 border-slate-700/50'
+                  : 'bg-slate-100 border-slate-200'
+              }`}
+            >
+              <Clock className="w-3.5 h-3.5 text-sky-500 dark:text-sky-400 shrink-0" />
+              <span className="font-semibold text-slate-700 dark:text-slate-200 truncate">
                 {t.playForMinsThenStop(timer.playDurationMinutes)}
               </span>
             </div>
 
             {timer.fadeOutSeconds > 0 && (
-              <span className="text-[10px] text-slate-400">
+              <span className="text-[10px] text-slate-500 dark:text-slate-400">
                 ({t.fadeOutSeconds(timer.fadeOutSeconds)})
               </span>
             )}
@@ -157,27 +169,27 @@ export const TimerCard: React.FC<Props> = ({
       </div>
 
       {/* Bottom Toolbar */}
-      <div className="mt-3.5 pt-3 border-t border-slate-200 dark:border-slate-800/80 flex items-center justify-between text-xs">
+      <div className="mt-3.5 pt-3 border-t border-slate-200 dark:border-slate-800/80 flex items-center justify-between gap-2 text-xs">
         {/* Enable / Disable toggle */}
-        <label className="flex items-center gap-2 cursor-pointer select-none">
+        <label className="flex items-center gap-2 cursor-pointer select-none min-w-0">
           <input
             type="checkbox"
             checked={timer.enabled}
             onChange={() => onToggleEnabled(timer.id)}
             className="sr-only peer"
           />
-          <div className="w-9 h-5 bg-slate-700 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-4 peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-indigo-600"></div>
-          <span className="text-[11px] font-semibold text-slate-300">
+          <div className="relative shrink-0 w-9 h-5 bg-slate-300 dark:bg-slate-700 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-4 peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-indigo-600"></div>
+          <span className="text-[11px] font-semibold text-slate-700 dark:text-slate-300 truncate">
             {timer.enabled ? t.timerEnabledToggle : t.timerDisabledToggle}
           </span>
         </label>
 
         {/* Edit / Duplicate / Delete actions */}
-        <div className="flex items-center gap-1">
+        <div className="flex items-center gap-1 shrink-0">
           <button
             type="button"
             onClick={() => onDuplicate(timer)}
-            className="p-1.5 rounded-lg text-slate-400 hover:text-indigo-400 hover:bg-slate-800 transition"
+            className="p-2 rounded-lg text-slate-500 dark:text-slate-400 hover:text-indigo-500 dark:hover:text-indigo-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition"
             title={t.duplicateTooltip}
           >
             <Copy className="w-3.5 h-3.5" />
@@ -185,7 +197,7 @@ export const TimerCard: React.FC<Props> = ({
           <button
             type="button"
             onClick={() => onEdit(timer)}
-            className="p-1.5 rounded-lg text-slate-400 hover:text-indigo-400 hover:bg-slate-800 transition"
+            className="p-2 rounded-lg text-slate-500 dark:text-slate-400 hover:text-indigo-500 dark:hover:text-indigo-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition"
             title={t.editTooltip}
           >
             <Edit2 className="w-3.5 h-3.5" />
@@ -197,7 +209,7 @@ export const TimerCard: React.FC<Props> = ({
                 onDelete(timer.id);
               }
             }}
-            className="p-1.5 rounded-lg text-slate-400 hover:text-rose-400 hover:bg-rose-500/10 transition"
+            className="p-2 rounded-lg text-slate-500 dark:text-slate-400 hover:text-rose-500 dark:hover:text-rose-400 hover:bg-rose-500/10 transition"
             title={t.deleteTooltip}
           >
             <Trash2 className="w-3.5 h-3.5" />

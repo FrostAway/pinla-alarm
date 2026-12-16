@@ -124,39 +124,39 @@ export const TimerEditModal: React.FC<Props> = ({
   const trackDesc = getTrackDescription(selectedTrack);
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-black/75 backdrop-blur-md animate-in fade-in duration-200">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-2.5 sm:p-4 bg-black/75 backdrop-blur-md animate-in fade-in duration-200">
       <div
-        className={`w-full max-w-lg rounded-3xl flex flex-col max-h-[92vh] shadow-2xl border transition-colors ${
+        className={`w-full max-w-lg rounded-3xl flex flex-col max-h-[90dvh] overflow-hidden shadow-2xl border transition-colors ${
           isDarkMode
             ? 'bg-slate-900 border-slate-800 text-slate-100'
             : 'bg-white border-slate-200 text-slate-900'
         }`}
       >
         {/* Header */}
-        <div className="flex items-center justify-between p-5 border-b border-slate-200 dark:border-slate-800">
-          <div className="flex items-center gap-2.5">
-            <div className="w-10 h-10 rounded-2xl bg-gradient-to-tr from-indigo-500 to-purple-600 flex items-center justify-center text-white shadow-md">
-              <Bell className="w-5 h-5" />
+        <div className="flex items-center justify-between gap-2 p-4 sm:p-5 border-b border-slate-200 dark:border-slate-800 shrink-0">
+          <div className="flex items-center gap-2.5 min-w-0">
+            <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-2xl bg-gradient-to-tr from-indigo-500 to-purple-600 flex items-center justify-center text-white shadow-md shrink-0">
+              <Bell className="w-4 h-4 sm:w-5 sm:h-5" />
             </div>
-            <div>
-              <h2 className="text-base font-bold">
+            <div className="min-w-0">
+              <h2 className="text-sm sm:text-base font-bold truncate">
                 {initialTimer ? t.editModalEditTitle : t.editModalCreateTitle}
               </h2>
-              <p className="text-xs text-slate-500 dark:text-slate-400">
+              <p className="text-xs text-slate-500 dark:text-slate-400 truncate">
                 {t.editModalSubtitle}
               </p>
             </div>
           </div>
           <button
             onClick={onClose}
-            className="p-2 rounded-full hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-400 hover:text-slate-700 dark:hover:text-slate-200"
+            className="p-2 rounded-full hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 shrink-0"
           >
             <X className="w-5 h-5" />
           </button>
         </div>
 
         {/* Form Body */}
-        <div className="flex-1 overflow-y-auto p-5 space-y-5">
+        <div className="flex-1 overflow-y-auto overflow-x-hidden p-4 sm:p-5 space-y-5">
           {/* 1. Mốc Thời Gian Phát Nhạc (2 AM, 3 AM, 5 PM...) */}
           <div>
             <label className="block text-xs font-bold uppercase tracking-wider text-indigo-400 mb-2 flex items-center gap-1.5">
@@ -166,54 +166,70 @@ export const TimerEditModal: React.FC<Props> = ({
 
             {/* Large 12H Time Picker */}
             <div
-              className={`p-4 rounded-3xl border flex items-center justify-center gap-3 sm:gap-4 ${
+              className={`p-3 sm:p-4 rounded-3xl border flex flex-wrap sm:flex-nowrap items-center justify-center gap-2 sm:gap-3.5 ${
                 isDarkMode ? 'bg-slate-800/80 border-slate-700' : 'bg-slate-50 border-slate-200'
               }`}
             >
               {/* Hours */}
               <div className="flex flex-col items-center">
                 <span className="text-[10px] uppercase font-bold text-slate-400 mb-1">{t.hourLabel}</span>
-                <div className="flex items-center gap-1.5">
+                <div className="flex items-center gap-1 sm:gap-1.5">
                   <button
                     type="button"
                     onClick={() => setHour12((h) => (h === 1 ? 12 : h - 1))}
-                    className="w-8 h-8 rounded-xl bg-slate-700/60 hover:bg-slate-700 text-slate-200 font-bold flex items-center justify-center text-base"
+                    className={`w-7 h-7 sm:w-8 sm:h-8 rounded-xl font-bold flex items-center justify-center text-base transition ${
+                      isDarkMode
+                        ? 'bg-slate-700/70 hover:bg-slate-700 text-slate-100'
+                        : 'bg-slate-200 hover:bg-slate-300 text-slate-800'
+                    }`}
                   >
                     -
                   </button>
-                  <span className="w-12 text-center font-mono font-black text-3xl">
+                  <span className="w-9 sm:w-12 text-center font-mono tabular-nums font-black text-2xl sm:text-3xl">
                     {hour12.toString().padStart(2, '0')}
                   </span>
                   <button
                     type="button"
                     onClick={() => setHour12((h) => (h === 12 ? 1 : h + 1))}
-                    className="w-8 h-8 rounded-xl bg-slate-700/60 hover:bg-slate-700 text-slate-200 font-bold flex items-center justify-center text-base"
+                    className={`w-7 h-7 sm:w-8 sm:h-8 rounded-xl font-bold flex items-center justify-center text-base transition ${
+                      isDarkMode
+                        ? 'bg-slate-700/70 hover:bg-slate-700 text-slate-100'
+                        : 'bg-slate-200 hover:bg-slate-300 text-slate-800'
+                    }`}
                   >
                     +
                   </button>
                 </div>
               </div>
 
-              <span className="text-3xl font-black text-slate-500 pb-1">:</span>
+              <span className="text-2xl sm:text-3xl font-black text-slate-500 pt-3 sm:pt-4">:</span>
 
               {/* Minutes */}
               <div className="flex flex-col items-center">
                 <span className="text-[10px] uppercase font-bold text-slate-400 mb-1">{t.minuteLabel}</span>
-                <div className="flex items-center gap-1.5">
+                <div className="flex items-center gap-1 sm:gap-1.5">
                   <button
                     type="button"
                     onClick={() => setMinute((m) => (m === 0 ? 55 : Math.max(0, m - 5)))}
-                    className="w-8 h-8 rounded-xl bg-slate-700/60 hover:bg-slate-700 text-slate-200 font-bold flex items-center justify-center text-base"
+                    className={`w-7 h-7 sm:w-8 sm:h-8 rounded-xl font-bold flex items-center justify-center text-base transition ${
+                      isDarkMode
+                        ? 'bg-slate-700/70 hover:bg-slate-700 text-slate-100'
+                        : 'bg-slate-200 hover:bg-slate-300 text-slate-800'
+                    }`}
                   >
                     -
                   </button>
-                  <span className="w-12 text-center font-mono font-black text-3xl">
+                  <span className="w-9 sm:w-12 text-center font-mono tabular-nums font-black text-2xl sm:text-3xl">
                     {minute.toString().padStart(2, '0')}
                   </span>
                   <button
                     type="button"
                     onClick={() => setMinute((m) => (m >= 55 ? 0 : m + 5))}
-                    className="w-8 h-8 rounded-xl bg-slate-700/60 hover:bg-slate-700 text-slate-200 font-bold flex items-center justify-center text-base"
+                    className={`w-7 h-7 sm:w-8 sm:h-8 rounded-xl font-bold flex items-center justify-center text-base transition ${
+                      isDarkMode
+                        ? 'bg-slate-700/70 hover:bg-slate-700 text-slate-100'
+                        : 'bg-slate-200 hover:bg-slate-300 text-slate-800'
+                    }`}
                   >
                     +
                   </button>
@@ -221,14 +237,16 @@ export const TimerEditModal: React.FC<Props> = ({
               </div>
 
               {/* AM / PM toggle */}
-              <div className="flex flex-col gap-1 ml-2">
+              <div className="flex flex-row sm:flex-col gap-1.5 sm:gap-1 w-full sm:w-auto justify-center pt-2 sm:pt-0 sm:ml-1 border-t sm:border-t-0 border-slate-200 dark:border-slate-700/60">
                 <button
                   type="button"
                   onClick={() => setPeriod('AM')}
-                  className={`px-3 py-1.5 rounded-xl font-bold text-xs transition ${
+                  className={`flex-1 sm:flex-none px-3 py-1.5 rounded-xl font-bold text-xs transition ${
                     period === 'AM'
                       ? 'bg-indigo-600 text-white shadow-md'
-                      : 'bg-slate-700/60 text-slate-400 hover:text-white'
+                      : isDarkMode
+                      ? 'bg-slate-700/60 text-slate-300 hover:text-white'
+                      : 'bg-slate-200 text-slate-700 hover:bg-slate-300'
                   }`}
                 >
                   AM
@@ -236,10 +254,12 @@ export const TimerEditModal: React.FC<Props> = ({
                 <button
                   type="button"
                   onClick={() => setPeriod('PM')}
-                  className={`px-3 py-1.5 rounded-xl font-bold text-xs transition ${
+                  className={`flex-1 sm:flex-none px-3 py-1.5 rounded-xl font-bold text-xs transition ${
                     period === 'PM'
                       ? 'bg-purple-600 text-white shadow-md'
-                      : 'bg-slate-700/60 text-slate-400 hover:text-white'
+                      : isDarkMode
+                      ? 'bg-slate-700/60 text-slate-300 hover:text-white'
+                      : 'bg-slate-200 text-slate-700 hover:bg-slate-300'
                   }`}
                 >
                   PM
@@ -336,9 +356,9 @@ export const TimerEditModal: React.FC<Props> = ({
                 step="5"
                 value={playDurationMinutes}
                 onChange={(e) => setPlayDurationMinutes(parseInt(e.target.value, 10))}
-                className="flex-1 h-2 bg-slate-700 rounded-lg appearance-none cursor-pointer accent-indigo-500"
+                className="flex-1 h-2 bg-slate-300 dark:bg-slate-700 rounded-lg appearance-none cursor-pointer accent-indigo-500"
               />
-              <span className="text-xs font-mono font-bold text-slate-300 w-14 text-right">
+              <span className="text-xs font-mono tabular-nums font-bold text-slate-700 dark:text-slate-300 w-12 text-right shrink-0">
                 {playDurationMinutes}m
               </span>
             </div>
@@ -397,13 +417,13 @@ export const TimerEditModal: React.FC<Props> = ({
                 >
                   <Headphones className="w-4 h-4" />
                 </div>
-                <div>
+                <div className="min-w-0">
                   <div className="flex items-center gap-1.5 flex-wrap">
-                    <span className="font-bold text-xs text-slate-100">
+                    <span className="font-bold text-xs text-slate-900 dark:text-slate-100">
                       {t.headphonesOnlyLabel}
                     </span>
                   </div>
-                  <p className="text-[11px] text-slate-400 mt-1 leading-relaxed">
+                  <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-1 leading-relaxed">
                     {t.headphonesOnlyDesc}
                   </p>
                 </div>
@@ -462,10 +482,10 @@ export const TimerEditModal: React.FC<Props> = ({
               isDarkMode ? 'bg-slate-800/40 border-slate-700' : 'bg-slate-50 border-slate-200'
             }`}
           >
-            <div className="flex items-center justify-between">
-              <span className="text-xs font-bold uppercase tracking-wider text-slate-300 flex items-center gap-1.5">
-                <Calendar className="w-3.5 h-3.5 text-indigo-400" />
-                <span>{t.repeatSectionLabel}</span>
+            <div className="flex items-center justify-between gap-2">
+              <span className="text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300 flex items-center gap-1.5 min-w-0">
+                <Calendar className="w-3.5 h-3.5 text-indigo-400 shrink-0" />
+                <span className="truncate">{t.repeatSectionLabel}</span>
               </span>
               <button
                 type="button"
@@ -474,13 +494,13 @@ export const TimerEditModal: React.FC<Props> = ({
                     repeatDays.length === 7 ? [] : [1, 2, 3, 4, 5, 6, 0]
                   )
                 }
-                className="text-[11px] font-bold text-indigo-400 hover:underline"
+                className="text-[11px] font-bold text-indigo-500 dark:text-indigo-400 hover:underline whitespace-nowrap shrink-0"
               >
                 {repeatDays.length === 7 ? t.repeatOnce : t.repeatDaily}
               </button>
             </div>
 
-            <div className="flex gap-1.5 justify-between">
+            <div className="grid grid-cols-7 gap-1 sm:gap-1.5">
               {daysOfWeek.map((d) => {
                 const isSelected = repeatDays.includes(d.num);
                 return (
@@ -488,11 +508,11 @@ export const TimerEditModal: React.FC<Props> = ({
                     key={d.num}
                     type="button"
                     onClick={() => toggleDay(d.num)}
-                    className={`w-9 h-9 rounded-xl text-xs font-bold transition flex items-center justify-center ${
+                    className={`h-9 w-full rounded-xl text-xs font-bold transition flex items-center justify-center ${
                       isSelected
                         ? 'bg-indigo-600 text-white shadow-sm'
                         : isDarkMode
-                        ? 'bg-slate-800 text-slate-400 hover:bg-slate-700'
+                        ? 'bg-slate-800 text-slate-300 hover:bg-slate-700'
                         : 'bg-slate-200 text-slate-700 hover:bg-slate-300'
                     }`}
                   >
@@ -511,11 +531,11 @@ export const TimerEditModal: React.FC<Props> = ({
         </div>
 
         {/* Footer Actions */}
-        <div className="p-4 border-t border-slate-200 dark:border-slate-800 flex gap-2.5">
+        <div className="p-3.5 sm:p-4 border-t border-slate-200 dark:border-slate-800 flex items-center gap-2 sm:gap-2.5 shrink-0">
           <button
             type="button"
             onClick={onClose}
-            className={`flex-1 py-3 rounded-2xl text-sm font-semibold transition ${
+            className={`px-4 sm:px-5 py-3 rounded-2xl text-sm font-semibold transition whitespace-nowrap shrink-0 ${
               isDarkMode
                 ? 'bg-slate-800 hover:bg-slate-700 text-slate-100 border border-slate-700'
                 : 'bg-slate-200 hover:bg-slate-300 text-slate-800'
@@ -526,10 +546,10 @@ export const TimerEditModal: React.FC<Props> = ({
           <button
             type="button"
             onClick={handleSave}
-            className="flex-2 py-3 rounded-2xl bg-gradient-to-r from-indigo-600 to-violet-600 hover:from-indigo-500 hover:to-violet-500 text-sm font-bold text-white shadow-lg shadow-indigo-500/25 flex items-center justify-center gap-2 transition"
+            className="flex-1 min-w-0 px-3 sm:px-4 py-3 rounded-2xl bg-gradient-to-r from-indigo-600 to-violet-600 hover:from-indigo-500 hover:to-violet-500 text-xs sm:text-sm font-bold text-white shadow-lg shadow-indigo-500/25 flex items-center justify-center gap-1.5 sm:gap-2 transition"
           >
-            <Save className="w-4 h-4" />
-            <span>{t.saveTimerBtn} ({formatTime12h(currentTime24)})</span>
+            <Save className="w-4 h-4 shrink-0" />
+            <span className="truncate">{t.saveTimerBtn} ({formatTime12h(currentTime24)})</span>
           </button>
         </div>
       </div>

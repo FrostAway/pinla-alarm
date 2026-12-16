@@ -474,24 +474,24 @@ export default function App() {
 
   return (
     <div
-      className={`min-h-screen transition-colors duration-300 ${
+      className={`min-h-dvh w-full overflow-x-hidden transition-colors duration-300 ${
         isDarkMode ? 'bg-slate-950 text-slate-100' : 'bg-slate-100 text-slate-900'
       }`}
     >
       <OfflineIndicator />
 
-      {/* Main Full-Width Mobile-First Responsive Container */}
-      <main className="max-w-xl mx-auto w-full px-4 sm:px-6 py-5 pb-24">
+      {/* Main Mobile-First Responsive Container */}
+      <main className="max-w-2xl lg:max-w-4xl mx-auto w-full px-3.5 sm:px-6 pt-[max(1.25rem,env(safe-area-inset-top))] pb-[max(5rem,calc(env(safe-area-inset-bottom)+3rem))]">
         {/* Top Header */}
         <header className="flex items-center justify-between pb-4 border-b border-slate-200 dark:border-slate-800/80 mb-5 gap-2">
-          <div className="flex items-center gap-2.5 min-w-0">
-            <div className="w-10 h-10 rounded-2xl bg-gradient-to-tr from-indigo-500 via-purple-500 to-pink-500 flex items-center justify-center text-white shadow-lg shadow-indigo-500/25 shrink-0">
-              <Moon className="w-5 h-5" />
+          <div className="flex items-center gap-2 sm:gap-2.5 min-w-0">
+            <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-2xl bg-gradient-to-tr from-indigo-500 via-purple-500 to-pink-500 flex items-center justify-center text-white shadow-lg shadow-indigo-500/25 shrink-0">
+              <Moon className="w-4 h-4 sm:w-5 sm:h-5" />
             </div>
             <div className="min-w-0">
-              <h1 className="text-lg font-black tracking-tight flex items-center gap-1.5 flex-wrap">
-                <span>{t.appName}</span>
-                <span className="text-[10px] px-1.5 py-0.5 rounded-full bg-indigo-500/15 text-indigo-400 font-bold shrink-0">
+              <h1 className="text-base sm:text-lg font-black tracking-tight flex items-center gap-1.5 min-w-0">
+                <span className="truncate">{t.appName}</span>
+                <span className="hidden sm:inline-block text-[10px] px-1.5 py-0.5 rounded-full bg-indigo-500/15 text-indigo-400 font-bold shrink-0 whitespace-nowrap">
                   {t.appBadge}
                 </span>
               </h1>
@@ -507,7 +507,7 @@ export default function App() {
             <button
               type="button"
               onClick={toggleLanguage}
-              className={`flex items-center gap-1.5 px-2.5 py-2 rounded-2xl border text-xs font-bold transition active:scale-95 ${
+              className={`inline-flex items-center gap-1 sm:gap-1.5 px-2 sm:px-2.5 py-2 rounded-2xl border text-xs font-bold transition active:scale-95 whitespace-nowrap shrink-0 ${
                 isDarkMode
                   ? 'bg-slate-900 border-slate-800 text-indigo-300 hover:bg-slate-800 hover:border-slate-700'
                   : 'bg-white border-slate-200 text-indigo-700 hover:bg-slate-50 shadow-sm'
@@ -516,11 +516,11 @@ export default function App() {
             >
               <Globe className="w-3.5 h-3.5 text-indigo-400 shrink-0" />
               <span className="flex items-center gap-0.5 text-[11px]">
-                <span className={language === 'vi' ? 'text-indigo-400 font-black' : 'text-slate-400 font-medium'}>
+                <span className={language === 'vi' ? 'text-indigo-500 dark:text-indigo-400 font-black' : 'text-slate-400 font-medium'}>
                   VI
                 </span>
-                <span className="text-slate-500 text-[10px]">/</span>
-                <span className={language === 'en' ? 'text-indigo-400 font-black' : 'text-slate-400 font-medium'}>
+                <span className="text-slate-400 dark:text-slate-500 text-[10px]">/</span>
+                <span className={language === 'en' ? 'text-indigo-500 dark:text-indigo-400 font-black' : 'text-slate-400 font-medium'}>
                   EN
                 </span>
               </span>
@@ -530,7 +530,7 @@ export default function App() {
             <button
               type="button"
               onClick={() => setIsHeadphoneModalOpen(true)}
-              className={`flex items-center gap-1.5 px-2.5 sm:px-3 py-2 rounded-2xl border text-xs font-semibold transition active:scale-95 ${
+              className={`inline-flex items-center gap-1.5 px-2 sm:px-3 py-2 rounded-2xl border text-xs font-semibold transition active:scale-95 whitespace-nowrap shrink-0 ${
                 isHeadphonesConnected
                   ? isDarkMode
                     ? 'bg-cyan-950/40 border-cyan-500/40 text-cyan-300 hover:bg-cyan-900/50'
@@ -560,7 +560,7 @@ export default function App() {
             <button
               type="button"
               onClick={() => setIsDarkMode((d) => !d)}
-              className={`p-2 sm:p-2.5 rounded-2xl transition border ${
+              className={`p-2 sm:p-2.5 rounded-2xl transition border shrink-0 ${
                 isDarkMode
                   ? 'bg-slate-900 border-slate-800 text-amber-300 hover:bg-slate-800'
                   : 'bg-white border-slate-200 text-slate-700 hover:bg-slate-50 shadow-sm'
@@ -573,32 +573,32 @@ export default function App() {
         </header>
 
         {/* Real-time Clock & Next Alarm Banner */}
-        <div className="mb-5 p-4 rounded-3xl bg-gradient-to-r from-indigo-950/60 via-slate-900/80 to-purple-950/60 border border-indigo-500/20 shadow-md">
-          <div className="flex items-center justify-between">
-            <div>
-              <span className="text-[11px] font-semibold uppercase tracking-wider text-slate-400 block mb-0.5">
+        <div className="mb-5 p-4 sm:p-5 rounded-3xl bg-gradient-to-r from-indigo-950/90 via-slate-900/95 to-purple-950/90 border border-indigo-500/20 shadow-md">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div className="min-w-0">
+              <span className="text-[11px] font-semibold uppercase tracking-wider text-slate-400 block mb-0.5 truncate">
                 {currentDateStr || t.currentTimeBanner}
               </span>
-              <div className="text-2xl sm:text-3xl font-black font-mono tracking-tight text-white flex items-center gap-2">
-                <Clock className="w-6 h-6 text-indigo-400 shrink-0" />
-                <span>{currentTimeStr || '--:-- --'}</span>
+              <div className="text-xl sm:text-3xl font-black font-mono tabular-nums tracking-tight text-white flex items-center gap-2">
+                <Clock className="w-5 h-5 sm:w-6 sm:h-6 text-indigo-400 shrink-0" />
+                <span className="truncate">{currentTimeStr || '--:-- --'}</span>
               </div>
             </div>
 
             {nextAlarm && (
-              <div className="text-right">
-                <div className="flex items-center justify-end gap-1 mb-0.5">
+              <div className="sm:text-right pt-2.5 border-t border-white/10 sm:pt-0 sm:border-t-0 shrink-0">
+                <div className="flex items-center sm:justify-end gap-1 mb-0.5">
                   <span className="text-[10px] font-bold uppercase tracking-wider text-emerald-400 flex items-center gap-1">
-                    <Bell className="w-3 h-3" />
+                    <Bell className="w-3 h-3 shrink-0" />
                     <span>{t.upcomingAlarm}</span>
                   </span>
                   {nextAlarm.timer.headphonesOnly && (
                     <span title={t.headphonesOnlyBadge}>
-                      <Headphones className="w-3 h-3 text-cyan-400" />
+                      <Headphones className="w-3 h-3 text-cyan-400 shrink-0" />
                     </span>
                   )}
                 </div>
-                <div className="text-base font-bold text-white font-mono">
+                <div className="text-base font-bold text-white font-mono tabular-nums">
                   {formatTime12h(nextAlarm.timer.time)}
                 </div>
                 <div className="text-[11px] text-slate-300 font-medium mt-0.5">
@@ -632,21 +632,21 @@ export default function App() {
         )}
 
         {/* Section Header: Alarms List */}
-        <div className="flex items-center justify-between mb-3.5 gap-2">
-          <div className="min-w-0 pr-2">
-            <h2 className="text-base font-bold flex items-center gap-2 truncate">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between mb-3.5 gap-2.5">
+          <div className="min-w-0">
+            <h2 className="text-base font-bold flex items-center gap-2 min-w-0">
               <Bell className="w-4 h-4 text-indigo-400 shrink-0" />
               <span className="truncate">{t.timersSectionTitle}</span>
-              <span className="text-xs font-semibold px-2 py-0.5 rounded-full bg-slate-800 text-slate-400 shrink-0">
+              <span className="text-xs font-semibold px-2 py-0.5 rounded-full bg-slate-200 dark:bg-slate-800 text-slate-600 dark:text-slate-400 shrink-0">
                 {timers.length}
               </span>
             </h2>
-            <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5 truncate">
+            <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5 line-clamp-2 sm:truncate">
               {t.timersSectionDesc}
             </p>
           </div>
 
-          <div className="flex items-center gap-2 shrink-0">
+          <div className="flex items-center justify-end gap-2 shrink-0">
             {timers.length > 0 && (
               <button
                 type="button"
@@ -655,7 +655,7 @@ export default function App() {
                     handleClearAllTimers();
                   }
                 }}
-                className="inline-flex items-center justify-center px-3 py-1.5 rounded-xl border border-rose-500/30 text-rose-400 hover:bg-rose-500/10 text-xs font-medium transition whitespace-nowrap shrink-0 flex-nowrap"
+                className="inline-flex items-center justify-center px-3 py-2 rounded-xl border border-rose-500/30 text-rose-500 dark:text-rose-400 hover:bg-rose-500/10 text-xs font-medium transition whitespace-nowrap shrink-0 flex-nowrap"
                 title={t.clearAll}
               >
                 <span className="whitespace-nowrap">{t.clearAll}</span>
@@ -680,7 +680,7 @@ export default function App() {
         {/* Timers List */}
         {timers.length === 0 ? (
           <div
-            className={`p-8 rounded-3xl border text-center flex flex-col items-center justify-center transition-all ${
+            className={`p-5 sm:p-8 rounded-3xl border text-center flex flex-col items-center justify-center transition-all ${
               isDarkMode
                 ? 'bg-slate-900/40 border-slate-800'
                 : 'bg-white border-slate-200 shadow-sm'
@@ -702,14 +702,14 @@ export default function App() {
                 setSelectedSoundTrackId('rain');
                 setIsEditModalOpen(true);
               }}
-              className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-2xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold shadow-lg shadow-indigo-600/25 transition active:scale-95 whitespace-nowrap"
+              className="inline-flex items-center justify-center gap-2 max-w-full px-4 sm:px-5 py-2.5 rounded-2xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold shadow-lg shadow-indigo-600/25 transition active:scale-95"
             >
               <Plus className="w-4 h-4 shrink-0" />
-              <span className="whitespace-nowrap">{t.addNewTimerBtn}</span>
+              <span className="truncate">{t.addNewTimerBtn}</span>
             </button>
           </div>
         ) : (
-          <div className="space-y-3.5">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-3.5">
             {timers.map((timer) => (
               <TimerCard
                 key={timer.id}
@@ -731,7 +731,7 @@ export default function App() {
           </div>
         )}
 
-        {/* Bottom Section: Sound Library & Multiplatform Build */}
+        {/* Bottom Section: Sound Library */}
         <div className="mt-8 pt-6 border-t border-slate-200 dark:border-slate-800/80 space-y-3">
           <div className="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 px-1">
             {t.toolsSectionTitle}
@@ -742,24 +742,26 @@ export default function App() {
             <button
               type="button"
               onClick={() => setIsSoundPickerOpen(true)}
-              className={`w-full p-3.5 rounded-2xl border flex items-center justify-between transition text-left group ${
+              className={`w-full p-3.5 rounded-2xl border flex items-center justify-between gap-2 transition text-left group ${
                 isDarkMode
                   ? 'bg-slate-900/60 border-slate-800 hover:border-slate-700 hover:bg-slate-800/50'
                   : 'bg-white border-slate-200 hover:border-slate-300 hover:bg-slate-50 shadow-sm'
               }`}
             >
               <div className="flex items-center gap-3 min-w-0">
-                <div className="w-9 h-9 rounded-xl bg-violet-500/10 text-violet-400 flex items-center justify-center shrink-0 group-hover:scale-105 transition">
+                <div className="w-9 h-9 rounded-xl bg-violet-500/10 text-violet-500 dark:text-violet-400 flex items-center justify-center shrink-0 group-hover:scale-105 transition">
                   <Music className="w-5 h-5" />
                 </div>
                 <div className="min-w-0">
-                  <div className="text-xs font-bold text-slate-200 dark:text-slate-100">{t.soundLibraryCardTitle}</div>
-                  <div className="text-[11px] text-slate-400 truncate mt-0.5">
+                  <div className="text-xs font-bold text-slate-800 dark:text-slate-100 truncate">
+                    {t.soundLibraryCardTitle}
+                  </div>
+                  <div className="text-[11px] text-slate-500 dark:text-slate-400 truncate mt-0.5">
                     {t.soundLibraryCardSub(BUILT_IN_SOUNDS.length, customTracks.length)}
                   </div>
                 </div>
               </div>
-              <span className="text-xs font-bold text-violet-400 group-hover:translate-x-1 transition shrink-0 ml-1">
+              <span className="text-xs font-bold text-violet-500 dark:text-violet-400 group-hover:translate-x-1 transition shrink-0 ml-1">
                 &rarr;
               </span>
             </button>
@@ -767,11 +769,11 @@ export default function App() {
         </div>
 
         {/* Footer info */}
-        <footer className="mt-8 text-center text-xs text-slate-500 space-y-1">
+        <footer className="mt-8 text-center text-xs text-slate-500 space-y-1 px-2">
           <p>
             {t.footerHeadphonesNote}
           </p>
-          <p className="text-[11px] text-slate-600 dark:text-slate-500">
+          <p className="text-[11px] text-slate-500 dark:text-slate-500">
             {t.footerMediaSessionNote}
           </p>
         </footer>

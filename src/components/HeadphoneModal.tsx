@@ -66,51 +66,51 @@ export const HeadphoneModal: React.FC<Props> = ({ isOpen, onClose, isDarkMode })
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-black/80 backdrop-blur-md animate-in fade-in duration-200">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-2.5 sm:p-4 bg-black/80 backdrop-blur-md animate-in fade-in duration-200">
       <div
-        className={`w-full max-w-lg rounded-3xl flex flex-col max-h-[92vh] shadow-2xl border transition-colors ${
+        className={`w-full max-w-lg rounded-3xl flex flex-col max-h-[90dvh] overflow-hidden shadow-2xl border transition-colors ${
           isDarkMode
             ? 'bg-slate-900 border-slate-800 text-slate-100'
             : 'bg-white border-slate-200 text-slate-900'
         }`}
       >
         {/* Header */}
-        <div className="flex items-center justify-between p-5 border-b border-slate-200 dark:border-slate-800">
-          <div className="flex items-center gap-2.5">
-            <div className="w-10 h-10 rounded-2xl bg-gradient-to-tr from-cyan-500 to-indigo-600 flex items-center justify-center text-white shadow-md">
-              <Headphones className="w-5 h-5" />
+        <div className="flex items-center justify-between gap-2 p-4 sm:p-5 border-b border-slate-200 dark:border-slate-800 shrink-0">
+          <div className="flex items-center gap-2.5 min-w-0">
+            <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-2xl bg-gradient-to-tr from-cyan-500 to-indigo-600 flex items-center justify-center text-white shadow-md shrink-0">
+              <Headphones className="w-4 h-4 sm:w-5 sm:h-5" />
             </div>
-            <div>
-              <h2 className="text-base font-bold">{t.headphoneModalHeader}</h2>
-              <p className="text-xs text-slate-500 dark:text-slate-400">
+            <div className="min-w-0">
+              <h2 className="text-sm sm:text-base font-bold truncate">{t.headphoneModalHeader}</h2>
+              <p className="text-xs text-slate-500 dark:text-slate-400 truncate">
                 {t.headphoneModalSubtitle}
               </p>
             </div>
           </div>
           <button
             onClick={onClose}
-            className="p-2 rounded-full hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-400 hover:text-slate-700 dark:hover:text-slate-200"
+            className="p-2 rounded-full hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 shrink-0"
           >
             <X className="w-5 h-5" />
           </button>
         </div>
 
         {/* Body */}
-        <div className="flex-1 overflow-y-auto p-5 space-y-4">
+        <div className="flex-1 overflow-y-auto overflow-x-hidden p-4 sm:p-5 space-y-4">
           {/* Current Connection Status Box */}
           <div
-            className={`p-4 rounded-2xl border flex items-center justify-between ${
+            className={`p-3.5 sm:p-4 rounded-2xl border flex items-center justify-between gap-3 ${
               isConnected
                 ? 'bg-emerald-500/10 border-emerald-500/30'
                 : 'bg-amber-500/10 border-amber-500/30'
             }`}
           >
-            <div className="flex items-center gap-3">
+            <div className="flex items-center gap-3 min-w-0 flex-1">
               <div
                 className={`w-10 h-10 rounded-xl flex items-center justify-center shrink-0 ${
                   isConnected
-                    ? 'bg-emerald-500/20 text-emerald-400'
-                    : 'bg-amber-500/20 text-amber-400'
+                    ? 'bg-emerald-500/20 text-emerald-500 dark:text-emerald-400'
+                    : 'bg-amber-500/20 text-amber-500 dark:text-amber-400'
                 }`}
               >
                 {isConnected ? (
@@ -119,11 +119,11 @@ export const HeadphoneModal: React.FC<Props> = ({ isOpen, onClose, isDarkMode })
                   <AlertTriangle className="w-5 h-5" />
                 )}
               </div>
-              <div>
-                <div className="font-bold text-sm text-slate-100">
+              <div className="min-w-0 flex-1">
+                <div className="font-bold text-sm text-slate-900 dark:text-slate-100 truncate">
                   {isConnected ? t.headphoneDetectedStatus : t.headphoneNotDetectedStatus}
                 </div>
-                <div className="text-xs text-slate-400 mt-0.5 truncate max-w-[200px]">
+                <div className="text-xs text-slate-500 dark:text-slate-400 mt-0.5 truncate">
                   {deviceName}
                 </div>
               </div>
@@ -132,7 +132,11 @@ export const HeadphoneModal: React.FC<Props> = ({ isOpen, onClose, isDarkMode })
             <button
               type="button"
               onClick={refreshDevices}
-              className="p-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 transition"
+              className={`p-2 rounded-xl transition shrink-0 ${
+                isDarkMode
+                  ? 'bg-slate-800 hover:bg-slate-700 text-slate-300'
+                  : 'bg-white hover:bg-slate-100 text-slate-700 border border-slate-200'
+              }`}
               title={t.rescanDevices}
             >
               <RefreshCw
@@ -147,34 +151,34 @@ export const HeadphoneModal: React.FC<Props> = ({ isOpen, onClose, isDarkMode })
               isDarkMode ? 'bg-slate-800/50 border-slate-700/80' : 'bg-slate-50 border-slate-200'
             }`}
           >
-            <div className="flex items-center justify-between">
-              <div>
-                <span className="text-xs font-bold text-slate-200 block">
+            <div className="flex items-center justify-between gap-3">
+              <div className="min-w-0">
+                <span className="text-xs font-bold text-slate-800 dark:text-slate-200 block">
                   {t.manualStatusToggleTitle}
                 </span>
-                <span className="text-[11px] text-slate-400">
+                <span className="text-[11px] text-slate-500 dark:text-slate-400 block mt-0.5">
                   {t.manualStatusToggleDesc}
                 </span>
               </div>
-              <label className="relative inline-flex items-center cursor-pointer shrink-0 ml-3">
+              <label className="relative inline-flex items-center cursor-pointer shrink-0">
                 <input
                   type="checkbox"
                   checked={isConnected}
                   onChange={(e) => handleToggleManual(e.target.checked)}
                   className="sr-only peer"
                 />
-                <div className="w-10 h-5 bg-slate-700 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-5 peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-emerald-600"></div>
+                <div className="w-10 h-5 bg-slate-300 dark:bg-slate-700 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-5 peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-emerald-600"></div>
               </label>
             </div>
           </div>
 
           {/* How it works info */}
-          <div className="p-4 rounded-2xl bg-indigo-500/10 border border-indigo-500/20 text-xs text-indigo-300 space-y-2">
-            <div className="font-bold text-slate-200 flex items-center gap-1.5">
-              <ShieldCheck className="w-4 h-4 text-indigo-400" />
+          <div className="p-4 rounded-2xl bg-indigo-500/10 border border-indigo-500/20 text-xs text-indigo-700 dark:text-indigo-300 space-y-2">
+            <div className="font-bold text-slate-900 dark:text-slate-200 flex items-center gap-1.5">
+              <ShieldCheck className="w-4 h-4 text-indigo-500 dark:text-indigo-400 shrink-0" />
               <span>{t.howItWorksTitle}</span>
             </div>
-            <ul className="list-disc list-inside space-y-1.5 text-slate-300 text-[11px] leading-relaxed">
+            <ul className="list-disc list-inside space-y-1.5 text-slate-700 dark:text-slate-300 text-[11px] leading-relaxed">
               <li>
                 <strong>{t.howItWorksRule1Title}</strong> {t.howItWorksRule1Desc}
               </li>
