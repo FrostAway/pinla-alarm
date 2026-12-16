@@ -323,7 +323,11 @@ const styles = StyleSheet.create({
         <div className="p-4 border-t border-slate-200 dark:border-slate-800 flex justify-end">
           <button
             onClick={onClose}
-            className="px-5 py-2.5 rounded-xl bg-slate-200 dark:bg-slate-800 hover:bg-slate-300 dark:hover:bg-slate-700 text-sm font-semibold transition"
+            className={`px-5 py-2.5 rounded-xl text-sm font-semibold transition ${
+              isDarkMode
+                ? 'bg-slate-800 hover:bg-slate-700 text-slate-100 border border-slate-700'
+                : 'bg-slate-200 hover:bg-slate-300 text-slate-800'
+            }`}
           >
             {t.doneBtn}
           </button>

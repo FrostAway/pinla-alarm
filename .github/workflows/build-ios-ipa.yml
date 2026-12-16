@@ -59,6 +59,9 @@ jobs:
           /usr/libexec/PlistBuddy -c "Add :UIBackgroundModes array" "$PLIST"
           /usr/libexec/PlistBuddy -c "Add :UIBackgroundModes:0 string audio" "$PLIST"
 
+          # Validate Info.plist syntax before building
+          plutil -lint "$PLIST"
+
           # Configure AVAudioSession (.playback) in AppDelegate.swift
           node scripts/configure-ios.mjs
 
@@ -69,9 +72,10 @@ jobs:
             sips -z 1024 1024 "$ICON_SRC" --out "$ICON_DEST"
           fi
 
-      - name: Build unsigned iOS Release app
+      - name: Archive unsigned iOS Release app
         working-directory: ios/App
         run: |
+          rm -rf build/App.xcarchive
           if [ -f "Podfile" ]; then
             pod install
             xcodebuild \
@@ -80,12 +84,12 @@ jobs:
               -configuration Release \
               -sdk iphoneos \
               -destination 'generic/platform=iOS' \
-              -derivedDataPath build \
+              -archivePath build/App.xcarchive \
               CODE_SIGNING_ALLOWED=NO \
               CODE_SIGNING_REQUIRED=NO \
               CODE_SIGN_IDENTITY="" \
               DEVELOPMENT_TEAM="" \
-              build
+              archive
           else
             xcodebuild \
               -project App.xcodeproj \
@@ -93,26 +97,30 @@ jobs:
               -configuration Release \
               -sdk iphoneos \
               -destination 'generic/platform=iOS' \
-              -derivedDataPath build \
+              -archivePath build/App.xcarchive \
               CODE_SIGNING_ALLOWED=NO \
               CODE_SIGNING_REQUIRED=NO \
               CODE_SIGN_IDENTITY="" \
               DEVELOPMENT_TEAM="" \
-              build
+              archive
           fi
 
-      - name: Package unsigned .ipa
+      - name: Package and verify unsigned .ipa
         working-directory: ios/App
         run: |
-          APP_PATH="build/Build/Products/Release-iphoneos/App.app"
+          APP_PATH="build/App.xcarchive/Products/Applications/App.app"
           if [ ! -d "$APP_PATH" ]; then
-            echo "Error: Built App.app not found at $APP_PATH"
+            echo "Error: Archived App.app not found at $APP_PATH"
             exit 1
           fi
           rm -rf Payload PinlaAlarm-unsigned.ipa
           mkdir -p Payload
           cp -R "$APP_PATH" Payload/App.app
-          zip -r -y PinlaAlarm-unsigned.ipa Payload
+          rm -rf Payload/App.app/_CodeSignature Payload/App.app/embedded.mobileprovision
+          plutil -lint Payload/App.app/Info.plist
+          plutil -p Payload/App.app/Info.plist
+          zip -qry PinlaAlarm-unsigned.ipa Payload
+          unzip -tq PinlaAlarm-unsigned.ipa
           ls -lh PinlaAlarm-unsigned.ipa
 
       - name: Upload PinlaAlarm-unsigned.ipa artifact

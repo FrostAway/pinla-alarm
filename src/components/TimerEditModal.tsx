@@ -515,7 +515,11 @@ export const TimerEditModal: React.FC<Props> = ({
           <button
             type="button"
             onClick={onClose}
-            className="flex-1 py-3 rounded-2xl bg-slate-200 dark:bg-slate-800 hover:bg-slate-300 dark:hover:bg-slate-700 text-sm font-semibold transition"
+            className={`flex-1 py-3 rounded-2xl text-sm font-semibold transition ${
+              isDarkMode
+                ? 'bg-slate-800 hover:bg-slate-700 text-slate-100 border border-slate-700'
+                : 'bg-slate-200 hover:bg-slate-300 text-slate-800'
+            }`}
           >
             {t.cancelBtn}
           </button>
